@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elenova Study Sprint</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <p class="eyebrow">Pomodoro Learning App</p>
+      <h1>エレノバ電気 学習スプリント</h1>
+      <p class="hero-copy">
+        法人・個人事業主向けに、エレノバ電気の特徴や提案ポイントを
+        10分学習、2分休憩のテンポで身につけるクイズアプリです。
+      </p>
+    </header>
+
+    <main class="dashboard">
+      <section class="panel timer-panel">
+        <div class="panel-head">
+          <div>
+            <p class="section-label">Timer</p>
+            <h2>集中サイクル</h2>
+          </div>
+          <span id="sessionBadge" class="session-badge work">学習タイム</span>
+        </div>
+
+        <div class="timer-ring">
+          <div class="timer-ring-inner">
+            <p id="time" class="time" aria-live="polite">10:00</p>
+            <p id="timerMessage" class="timer-message">問題を解きながら提案ポイントを整理しましょう。</p>
+          </div>
+        </div>
+
+        <div class="timer-stats">
+          <article class="stat-card">
+            <span class="stat-label">設定</span>
+            <strong>10分学習 / 2分休憩</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">完了セット</span>
+            <strong id="completedSessions">0</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">正答率</span>
+            <strong id="accuracyRate">0%</strong>
+          </article>
+        </div>
+
+        <div class="button-row">
+          <button id="startPauseButton" type="button">スタート</button>
+          <button id="resetButton" type="button" class="secondary">リセット</button>
+          <button id="skipButton" type="button" class="secondary">次の時間へ</button>
+        </div>
+      </section>
+
+      <section class="panel quiz-panel">
+        <div class="panel-head">
+          <div>
+            <p class="section-label">Quiz</p>
+            <h2>エレノバ電気 30問</h2>
+          </div>
+          <span id="questionCounter" class="question-counter">1 / 30</span>
+        </div>
+
+        <div class="quiz-meta">
+          <span id="questionCategory" class="pill">導入</span>
+          <span id="difficultyTag" class="pill muted">基礎</span>
+        </div>
+
+        <article class="quiz-card">
+          <h3 id="questionText" class="question-text"></h3>
+          <div id="answerOptions" class="answer-options"></div>
+          <div id="feedback" class="feedback" aria-live="polite"></div>
+        </article>
+
+        <div class="button-row quiz-actions">
+          <button id="showAnswerButton" type="button" class="secondary">解説を見る</button>
+          <button id="nextQuestionButton" type="button">次の問題へ</button>
+        </div>
+      </section>
+
+      <section class="panel overview-panel">
+        <div class="panel-head">
+          <div>
+            <p class="section-label">Pitch Notes</p>
+            <h2>提案の要点</h2>
+          </div>
+        </div>
+
+        <ul class="insight-list">
+          <li>切替提案では、現在の契約先、請求書、調整費の有無を最初に確認する。</li>
+          <li>ハルエネ系や地域創生系は、電源調達調整費の理解確認が比較の入口になりやすい。</li>
+          <li>地域電力からの切替では、基本料金、従量単価、燃料費調整との差を整理して伝える。</li>
+          <li>エレノバは環境価値だけでなく、見積比較と提案余地の確認でアポ化につなげる。</li>
+          <li>安くなる可能性は高くても、最終判断は必ず検針票ベースの試算で案内する。</li>
+        </ul>
+
+        <div class="summary-grid">
+          <article class="summary-card">
+            <span class="summary-label">学習進捗</span>
+            <strong id="progressText">0 / 30 問完了</strong>
+          </article>
+          <article class="summary-card">
+            <span class="summary-label">正解数</span>
+            <strong id="scoreText">0 問</strong>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script id="quiz-data" type="application/json">
+[
+  {"category":"アポ目的","difficulty":"基礎","question":"今回の学習アプリで最も重要なゴールはどれですか。","choices":["エレノバ電気の切替提案アポを獲得すること","その場で必ず即決契約をもらうこと","発電設備の工事受注を取ること"],"answer":0,"explanation":"今回の目的は、エレノバ電気を理解したうえで、電話で見積比較や切替提案のアポを取得することです。"},
+  {"category":"ターゲット","difficulty":"基礎","question":"今回の架電ターゲットとして最も適切なのはどれですか。","choices":["法人と個人事業主","一般家庭のみ","自治体の入札担当のみ"],"answer":0,"explanation":"今回の前提ターゲットは法人・個人事業主です。店舗、事務所、工場、小規模事業者の切替提案に向いています。"},
+  {"category":"初動トーク","difficulty":"基礎","question":"電気切替のアポ取りで、最初の切り口として自然なのはどれですか。","choices":["現在の電気代や契約先を確認し、削減余地があるか見直し提案すること","再エネの専門用語から一方的に説明を始めること","今すぐ申込しないと損だと急がせること"],"answer":0,"explanation":"電話口では、相手の現状確認から入り、見直し提案として会話を始めるほうがアポ化しやすいです。"},
+  {"category":"比較視点","difficulty":"基礎","question":"比較対象として電話口で頻出しやすい相手先はどれですか。","choices":["ハルエネでんき系、地域創生系、地域電力","携帯電話会社のみ","ガス会社のみ"],"answer":0,"explanation":"今回の営業現場では、ハルエネでんき・ハルエネ系ブランド・地域創生系・地域電力が比較対象として多い前提です。"},
+  {"category":"ヒアリング","difficulty":"基礎","question":"最初のヒアリングで優先度が高いのはどれですか。","choices":["現在の契約先と検針票の有無","社長の趣味","店舗BGMの種類"],"answer":0,"explanation":"契約先と検針票確認ができると、比較提案の精度が一気に上がります。"},
+  {"category":"エレノバ理解","difficulty":"基礎","question":"エレノバ電気の特徴として正しいものはどれですか。","choices":["実質再エネ100%を提案できる市場連動型プラン","完全固定単価の家庭向け夜間プラン","ガスと通信のセット専用プラン"],"answer":0,"explanation":"エレノバは、非化石証書の環境価値を付帯した実質再エネ100%提案と、市場連動型の料金設計が特徴です。"},
+  {"category":"比較ロジック","difficulty":"標準","question":"ハルエネでんき系や地域創生系の比較で、特に確認したい項目はどれですか。","choices":["電源調達調整費の有無と請求実績","会社のロゴカラー","名刺の紙質"],"answer":0,"explanation":"これらの事業者では電源調達調整費が電気代に影響しやすいため、請求明細確認が重要です。"},
+  {"category":"競合理解","difficulty":"標準","question":"ハルエネの公式情報で確認できる料金要素として正しいものはどれですか。","choices":["電源調達調整費がある","常に燃料費調整のみで追加費用はない","JPEXと無関係の完全固定制である"],"answer":0,"explanation":"ハルエネ公式では、電源調達調整費の算定方法が案内されています。"},
+  {"category":"競合理解","difficulty":"標準","question":"地域創生系の比較で押さえるべきポイントとして正しいものはどれですか。","choices":["電源調達調整費と契約条件を確認する","電気品質が地域電力より落ちると断定する","必ず全件で高いと決めつける"],"answer":0,"explanation":"地域創生系は電源調達調整費の有無や契約期間、解約条件も含めて確認するのが比較の基本です。"},
+  {"category":"競合理解","difficulty":"標準","question":"地域創生ホールディングスの案内で確認できる内容として正しいものはどれですか。","choices":["電源調達調整費の項目がある","市場連動も調整費も一切ない","法人契約は扱っていない"],"answer":0,"explanation":"地域創生ホールディングスの案内では、電源調達調整費や契約条件が明示されています。"},
+  {"category":"地域電力比較","difficulty":"標準","question":"中国電力、北陸電力、東京電力などの地域電力との比較で自然な切り口はどれですか。","choices":["現在単価と基本料金、燃料費調整を見直して比較提案すること","地域電力は必ず損だと決めつけること","供給品質が大きく下がると伝えること"],"answer":0,"explanation":"地域電力との比較では、請求書ベースで基本料金、従量単価、燃料費調整を整理して伝えるのが基本です。"},
+  {"category":"切替品質","difficulty":"基礎","question":"新電力への切替提案で安心材料として伝えやすいのはどれですか。","choices":["電気の品質や供給自体は従来と大きく変わらないこと","停電が増えること","電圧が下がること"],"answer":0,"explanation":"切替で変わるのは主に請求元や料金体系であり、送配電網は一般送配電事業者のものを使うため、品質面の不安を和らげやすいです。"},
+  {"category":"アポ化","difficulty":"標準","question":"電話で『今の電気代高い気がする』と言われたとき、最もアポにつながりやすい返しはどれですか。","choices":["一度検針票を見ながら比較できる時間をくださいと提案する","その場で絶対安くなると断言する","すぐ申込書を送ると伝える"],"answer":0,"explanation":"断言よりも、比較前提の面談や資料確認を提案したほうが信頼を得やすく、アポに進みやすいです。"},
+  {"category":"ヒアリング","difficulty":"標準","question":"『契約先がハルエネ系です』と聞いたとき、次の質問として適切なのはどれですか。","choices":["請求書に電源調達調整費の記載があるか確認する","ブレーカーの色を聞く","エアコンのメーカーを聞く"],"answer":0,"explanation":"ハルエネ系では電源調達調整費の影響確認が比較提案の重要ポイントです。"},
+  {"category":"ヒアリング","difficulty":"標準","question":"『地域創生です』と聞いたとき、次の確認として有効なのはどれですか。","choices":["調整費や契約期間、解約条件を確認する","代表者の出身地を聞く","営業時間だけを聞いて終える"],"answer":0,"explanation":"地域創生系では、月額だけでなく契約条件を含めた比較がアポ化につながります。"},
+  {"category":"ヒアリング","difficulty":"標準","question":"『東京電力です』と聞いたとき、比較提案でまず確認したいのはどれですか。","choices":["契約容量や使用量、現在の請求額","従業員の人数だけ","電話回線の本数だけ"],"answer":0,"explanation":"地域電力との比較では、契約容量、使用量、請求額の3点を押さえることで切替余地を見つけやすくなります。"},
+  {"category":"料金理解","difficulty":"標準","question":"エレノバ電気の市場連動型プランの説明として正しいものはどれですか。","choices":["JPEX価格に連動して30分ごとに単価が決まる","毎月完全固定単価である","年1回だけ単価が動く"],"answer":0,"explanation":"エレノバ公式では、市場連動型として30分ごとにJPEX価格に連動すると案内されています。"},
+  {"category":"料金理解","difficulty":"標準","question":"市場連動型を案内するとき、必ず添えるべき説明はどれですか。","choices":["時間帯や需給状況で価格が変動すること","毎月必ず最安になること","相場が上がっても請求は増えないこと"],"answer":0,"explanation":"アポ取得後の商談で誤解を生まないよう、価格変動の仕組みは事前に丁寧に伝える必要があります。"},
+  {"category":"差別化","difficulty":"標準","question":"ハルエネ系や地域創生系からの切替提案で、エレノバ側の差別化として使いやすい観点はどれですか。","choices":["料金比較に加えて環境価値も提案できること","電気工事を毎回無料で付けること","必ず違約金を肩代わりできること"],"answer":0,"explanation":"エレノバは価格比較だけでなく、実質再エネ100%やESG訴求も組み合わせられる点が差別化になります。"},
+  {"category":"環境価値","difficulty":"基礎","question":"エレノバ電気が環境価値として付帯するものは何ですか。","choices":["非化石証書","設備保証書","オフセットクーポン"],"answer":0,"explanation":"エレノバは非化石証書を活用し、実質再エネ100%電気として提案できます。"},
+  {"category":"環境価値","difficulty":"基礎","question":"実質再エネ100%の説明として正しいものはどれですか。","choices":["電気に環境価値を付帯して供給する考え方","全量を自社太陽光だけで送ること","使用量をゼロにすること"],"answer":0,"explanation":"環境価値を付帯することで、実質再エネ100%として提案する仕組みです。"},
+  {"category":"営業訴求","difficulty":"標準","question":"法人へエレノバを提案するとき、価格以外で刺さりやすい訴求はどれですか。","choices":["ESGやGXの取り組みを前進させられること","社用車の買い替え補助があること","電話料金も自動で下がること"],"answer":0,"explanation":"エレノバはESG経営やブランドイメージ向上の訴求がしやすい商材です。"},
+  {"category":"営業訴求","difficulty":"標準","question":"個人事業主に響きやすい言い回しとして自然なのはどれですか。","choices":["まずは今より安くできるか、請求書ベースで見直しできます","必ず今日から半額になります","説明不要で切り替えできます"],"answer":0,"explanation":"料金削減の可能性を示しつつ、請求書ベースで確認する姿勢が信頼につながります。"},
+  {"category":"商談準備","difficulty":"基礎","question":"アポ前に準備してもらいたい資料として最適なのはどれですか。","choices":["検針票または請求書","会社のパンフレットだけ","名刺だけ"],"answer":0,"explanation":"検針票や請求書があれば、契約先、使用量、料金項目、調整費の有無などを確認できます。"},
+  {"category":"公式理解","difficulty":"標準","question":"エレノバ公式で案内されているメリットとして正しいものはどれですか。","choices":["検針票のみで手続きしやすい","毎月固定で最安保証がある","解約金が一切かからないと明記されている"],"answer":0,"explanation":"エレノバ公式では、手続きの簡単さとして『ご用意いただくのは検針票のみ』と案内されています。"},
+  {"category":"数値訴求","difficulty":"標準","question":"エレノバ公式例で、月500kWh利用時の年間CO2削減量として示されているのはどれですか。","choices":["約2,664kg","約266kg","約26,640kg"],"answer":0,"explanation":"公式例では、月500kWh利用で年間約2,664kgのCO2削減とされています。"},
+  {"category":"制度理解","difficulty":"応用","question":"エレノバの電力供給費の内訳説明として正しいものはどれですか。","choices":["託送供給料金や容量拠出金相当額などが含まれる","広告費のみで構成される","再エネ賦課金だけで構成される"],"answer":0,"explanation":"エレノバ公式では、電力供給費の内訳に託送供給料金、容量拠出金相当額等が含まれると案内されています。"},
+  {"category":"クロージング","difficulty":"応用","question":"電話の最後にアポへつなげる一言として最も適切なのはどれですか。","choices":["現状の請求を見ながら、削減余地があるかだけ短時間で確認しませんか","今すぐ切り替え前提で申込書を送ります","詳しい比較は不要なので契約だけ進めましょう"],"answer":0,"explanation":"アポ獲得では、『まず比較だけ』『短時間で確認』というハードルの低い着地が有効です。"},
+  {"category":"実戦判断","difficulty":"応用","question":"『今の会社で特に困っていない』と言われたときの返しとして自然なのはどれですか。","choices":["現状維持でも問題ないが、調整費や単価を一度見直すだけでも価値があると伝える","困っていないなら話を切る","他社は全部高いと言い切る"],"answer":0,"explanation":"不満が強くなくても、見直し余地や比較価値を伝えることでアポに進むことがあります。"},
+  {"category":"復習","difficulty":"基礎","question":"この学習アプリの基本サイクルとして正しいものはどれですか。","choices":["10分学習、2分休憩","25分学習、5分休憩","50分学習、10分休憩"],"answer":0,"explanation":"今回の学習アプリは10分学習、2分休憩で設計しています。"}
+]
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>
